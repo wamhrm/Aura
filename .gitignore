@@ -38,7 +38,9 @@ DerivedData/
 # Logs
 *.log
 
-# Local documentation
+# Instructions
 CLAUDE.md
 AGENTS.md
 TODO.md
+Instructions/
+Research/
