@@ -1,67 +1,95 @@
-## Full-stack iOS приложение (Aura)
+# Aura
 
-Full-stack iOS приложение с психологическими тестами, гороскопом и анализом совместимости на базе ИИ. Клиент на Swift, backend на Vapor с интеграцией OpenAI.
-
-| Категория               | Технологии                                           |
-|-------------------------|------------------------------------------------------|
-| Язык                    | Swift 6 (Front-end & Back-end)                       |
-| Фреймворки              | SwiftUI, Vapor                                       |
-| ORM                     | Fluent                                               |
-| Облачная база данных    | PostgreSQL (Neon)                                    |
-| Локальное хранение      | JSON-файлы, Keychain                               |
-| ИИ                      | OpenAI API (GPT-5.4)                                 |
-| Инфраструктура          | Render, Docker                                       |
-| Сетевое взаимодействие  | URLSession, REST API                                 |
-| Concurrency             | Modern Concurrency                                   |
-| Реактивность            | Combine                                              |
-| Архитектура             | MVVM, DI, SOLID                                      |
-| Тесты                   | XCTest (UI, Unit)                                    |
-| Инструменты             | Git, Swift Package Manager                           |
-
+Aura — iOS-приложение с персональными тестами, анализом совместимости и еженедельным гороскопом.
 
 <table>
   <tr>
     <td align="center">
-      <sub>Главная</sub><br/>
+      <sub>Запуск</sub><br/>
       <img
-        src="https://github.com/user-attachments/assets/10b3c56f-dc8b-4b94-95cf-510a3bb20199"
+        src="docs/demo/01-onboarding.gif"
         width="245"
-        alt="aura-1"
+        alt="Регистрация, согласие на анализ с AI, переход на главную и подтверждение почты"
       />
     </td>
     <td align="center">
-      <sub>Тест пары</sub><br/>
+      <sub>Главная и гороскоп</sub><br/>
       <img
-        src="https://github.com/user-attachments/assets/50c3e43e-b720-4849-a619-a8bf1edd2569"
+        src="docs/demo/02-horoscope.gif"
         width="245"
-        alt="aura-1"
+        alt="Главная, инсайт дня и еженедельный гороскоп"
+      />
+    </td>
+    <td align="center">
+      <sub>Персональный тест</sub><br/>
+      <img
+        src="docs/demo/03-personality.gif"
+        width="245"
+        alt="Выбор тестов и персональный результат"
+      />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <sub>Тест на совместимость</sub><br/>
+      <img
+        src="docs/demo/04-compatibility.gif"
+        width="245"
+        alt="Данные партнёра и результат совместимости"
       />
     </td>
     <td align="center">
       <sub>История</sub><br/>
       <img
-        src="https://github.com/user-attachments/assets/51abc54d-0423-457a-9e1e-4e54a84475c1"
+        src="docs/demo/05-history.gif"
         width="245"
-        alt="aura-1"
-      />
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <sub>Профиль</sub><br/>
-      <img
-        src="https://github.com/user-attachments/assets/09cde866-8120-49b5-be6c-d906fae5a232"
-        width="245"
-        alt="aura-1"
+        alt="Список сохранённых результатов и просмотр деталей"
       />
     </td>
     <td align="center">
-      <sub>Темная тема</sub><br/>
+      <sub>Тема и язык</sub><br/>
       <img
-        src="https://github.com/user-attachments/assets/c7871b85-b545-4968-abf9-9a31326a4429"
+        src="docs/demo/06-appearance.gif"
         width="245"
-        alt="aura-1"
+        alt="Переключение темы и языка в настройках"
       />
     </td>
   </tr>
-</table> 
+</table>
+
+## Функционал
+
+- Регистрация и вход по email, подтверждение почты, восстановление пароля и редактирование профиля.
+- Выбор тем для персонального теста и анализа совместимости. Результаты включают текстовый разбор и визуальные шкалы.
+- Еженедельный гороскоп по знаку зодиака, ежедневный инсайт на главном экране и совет дня в профиле.
+- История обоих типов тестов с просмотром и удалением результатов. Русский и английский интерфейс, светлая и тёмная темы, выбор акцентного цвета.
+
+## Стэк и архитектура
+
+| Категория              | Технологии                         |
+| ---------------------- | ---------------------------------- |
+| Язык                   | Swift 6 (iOS & Backend)            |
+| Фреймворки             | SwiftUI, Vapor                     |
+| ORM                    | Fluent                             |
+| Облачная база данных   | PostgreSQL (Neon)                  |
+| Локальное хранение     | UserDefaults, Keychain             |
+| Интеграция с ИИ        | OpenAI API (GPT-5.4)               |
+| Внешние сервисы        | Resend                             |
+| Инфраструктура         | Render, Docker                     |
+| Сетевое взаимодействие | URLSession, REST API               |
+| Concurrency            | Swift Concurrency (async/await)    |
+| Реактивность           | Combine                            |
+| Архитектура            | MVVM, DI, SOLID                    |
+| Тесты                  | XCTest (Unit, UI)                  |
+| Инструменты            | Git, Swift Package Manager         |
+
+## Технические особенности
+
+- **Состояние клиента.** Точка входа собирает сервисы и передаёт их во ViewModel. Сетевой слой декодирует ответы API, токен хранится в Keychain, а корневой экран выбирается по состоянию восстановления сессии.
+- **Генерация результатов.** Vapor проверяет согласие на обработку данных через AI и подтверждение почты для запуска тестов. Backend запрашивает у OpenAI структурированный JSON по схеме, валидирует результат и преобразует его в типизированный ответ для клиента.
+- **Повторные запросы.** Ключ идемпотентности позволяет вернуть уже сохранённый результат теста. Backend фиксирует использование лимита и сохраняет запись истории в одной транзакции.
+- **Ежедневный и еженедельный контент.** Готовые инсайты и советы переиспользуются для пользователя в пределах дня, гороскопы — для знака зодиака в пределах недели.
+
+## Код и запуск
+
+- [iOS](Aura/Aura) · [Backend](AuraBackend/Sources/AuraBackend) · [Unit-тесты](Aura/AuraUnitTests) · [UI-тесты](Aura/AuraUITests)
