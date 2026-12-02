@@ -86,6 +86,7 @@ struct SettingsSheetView: View {
                 }
             }
         }
+        .preferredColorScheme(selectedTheme.colorScheme)
         .interactiveDismissDisabled(vm.isDeletingAccount)
         .alert(vm.alertMessage, isPresented: $vm.showAlert) {
             Button("ОК", role: .cancel) {}
